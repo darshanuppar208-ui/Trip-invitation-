@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip Invitation</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:320px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#333;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:#28a745;
+    color:white;
+}
+
+#no{
+    background:#dc3545;
+    color:white;
+    position:absolute;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+    <h1>🌴 We are going for a trip!</h1>
+    <h2>Will you come?</h2>
+
+    <button id="yes">Yes 😊</button>
+    <button id="no">No 😒</button>
+
+    <h2 id="result"></h2>
+</div>
+
+<script>
+
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+function moveButton(){
+
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-60);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+document.getElementById("yes").onclick=function(){
+document.getElementById("result").innerHTML="🎉 Yay! Let's pack our bags and enjoy the trip!";
+}
+
+</script>
+
+</body>
+</html>
